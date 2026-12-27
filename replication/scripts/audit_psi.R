@@ -1,0 +1,28 @@
+# Audit of the Psi (validity-functional degradation) runs.
+.libPaths(c('C:/Users/zhaod/AppData/Local/R/win-library/4.6', 'C:/Program Files/R/R-4.6.1/library'))
+setwd('C:/Users/zhaod/OneDrive/Desktop/temp/20261223_pi_tau/pistar/results')
+
+cat('=== Psi S1 (simulation) ===\n')
+r1 <- read.csv('psi_s1_results.csv', stringsAsFactors = FALSE)
+cat('rows:', nrow(r1), '| expected 720 | cells:', nrow(unique(r1[, c('pattern', 'rate', 'rep')])), '\n')
+a1 <- read.csv('psi_s1_summary.csv', stringsAsFactors = FALSE)
+cat('--- S1 mean d_alpha by pattern (rate-averaged) ---\n')
+print(round(tapply(a1$d_alpha, a1$pattern, mean), 4))
+cat('--- S1 mean d_mtheta by pattern (rate-averaged) ---\n')
+print(round(tapply(a1$d_mtheta, a1$pattern, mean), 4))
+cat('--- S1 d_alpha by pattern x rate ---\n')
+print(round(tapply(a1$d_alpha, list(a1$pattern, a1$rate), mean), 4))
+cat('--- S1 d_mtheta by pattern x rate ---\n')
+print(round(tapply(a1$d_mtheta, list(a1$pattern, a1$rate), mean), 4))
+
+cat('\n=== Psi S2 (40-item real data) ===\n')
+r2 <- read.csv('psi_s2_results.csv', stringsAsFactors = FALSE)
+cat('rows:', nrow(r2), '| expected 630 | cells:', nrow(unique(r2[, c('pattern', 'rate', 'rep')])), '\n')
+none <- r2[r2$pattern == 'none', ]
+cat('none sanity: sd(d_alpha) =', round(sd(none$d_alpha), 4), '| sd(d_mtheta) =', round(sd(none$d_mtheta), 4), '(should be ~0)\n')
+a2 <- read.csv('psi_s2_summary.csv', stringsAsFactors = FALSE)
+cat('--- S2 mean d_alpha by pattern x rate ---\n')
+print(round(tapply(a2$d_alpha, list(a2$pattern, a2$rate), mean), 4))
+cat('--- S2 mean d_mtheta by pattern x rate ---\n')
+print(round(tapply(a2$d_mtheta, list(a2$pattern, a2$rate), mean), 4))
+cat('--- S2 alpha_0 (clean baseline alpha) mean:', round(mean(a2$alpha_0), 3), '\n')

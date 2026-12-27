@@ -1,0 +1,33 @@
+Package: pistar
+Type: Package
+Title: Contamination-Tolerance Audit Engine for Survey Designs
+Version: 0.1.0
+Authors@R: c(
+    person("Dexuan", "Zhao", role = c("aut"), email = "zhaodexuan@aliyun.com"),
+    person("Zhizhong", "Xu", role = "aut"),
+    person("Dan", "Zhu", role = c("aut", "cre"), email = "zhudan@ptu.edu.cn"))
+Description: Implements the contamination-tolerance audit described in Zhao, Xu,
+    and Zhu (under review): a 13-index detection battery spanning model-referenced
+    person-fit and distribution-referenced careless-response paradigms, scored on
+    mixed human/AI response data under fixed reference calibrations; validity
+    functional degradation (Cronbach alpha, mean latent-trait shift); threshold-free
+    AUC and matched-flag-rate F1 diagnostics; end-to-end screening-workflow analysis
+    (deletion rules applied, survivors rescored); and a resume-capable simulation
+    grid runner with a parametric adversary spectrum. The quantity audited is the
+    contamination tolerance pi*(tau), a breakdown-point analogue for survey-based
+    psychological conclusions.
+License: GPL-3
+Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Imports:
+    ltm,
+    PerFit,
+    careless
+Suggests:
+    testthat (>= 3.0.0),
+    ggplot2,
+    mirtverse
+Config/testthat/edition: 3
+URL: https://github.com/
+BugReports: https://github.com/
+LazyData: false

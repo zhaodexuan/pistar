@@ -1,0 +1,9 @@
+^replication/
+^\.git
+^\.github
+^\.Rproj\.user
+^\.Rhistory
+^\.RData
+^docs$
+^_pkgdown
+^cran-comments
