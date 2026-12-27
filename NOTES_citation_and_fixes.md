@@ -1,0 +1,278 @@
+# π* 数据溯源核对与分析文件修复备忘（2026-12-24）
+>
+> ⚠ 位置迁移（2026-12-24）：项目已整体迁至
+> `C:\Users\zhaod\OneDrive\Desktop\temp\20261223_pi_tau\`；`pistar_analysis.R`
+> 的 `BASE`/Compare 路径已同步更新，验证脚本 `pistar\validate_paths.R` 全部
+> 通过（parse 136 表达式 + 11 项依赖路径 OK）。旧临时目录仅余 opencode 自身
+> dbcheck；论文骨架在 `pistar\paper_skeleton.md`。
+
+## 一、Bulut 数据的引用修正（重要）
+
+### 1. 预印本是单作者，无 Dilek
+- PsyArXiv 预印本 `10.31234/osf.io/j9ya7_v1`（2026-11-05，评审状态 accepted）：
+  **Bulut, O. (2026). mirtverse: Accessible, AI-ready Item Response Theory in R with mirt.**
+  OSF API 核实 bibliographic_contributors 总数 = 1（仅 Okan Bulut，University of Alberta）。
+- 此前记录中的 "Bulut & Dilek (2026)" 无法在包文档与 OSF 元数据中找到对应者。
+  若用户手头确有 Dilek 合著论文，可补充引用；否则按单作者引用。
+- 预印本 data_links 明确指向 https://github.com/okanbulut/mirtverse ✓（与此前核实一致）。
+
+### 2. hexaco_real（真人数据）的实际来源
+- 17,874 名成人（加拿大 1,708 / 英国 1,149 / 美国 15,017），240 题 IPIP-HEXACO，1–7 计分。
+- **来源：Open-Source Psychometrics Project 公开数据集**（志愿者在线作答，2014 年发布；
+  原始 22,786 人含所有国家，包内筛选为 3 国）。原始数据中 117 个越界回答（编码 0）置为 NA。
+- 来源页：http://openpsychometrics.org/_rawdata/ （HEXACO data, 2014）。
+- 工具：IPIP-HEXACO（public domain），Ashton, Lee, & Goldberg (2007)。
+
+### 3. hexaco_llm（合成数据）的生成细节（写论文方法节用）
+- 59,611 条合成回答，4 个开放权重模型：
+  - Gemma 4 26B（google/gemma-4-26B-A4B-it, FP8, Google）
+  - GPT-OSS-120B（openai/gpt-oss-120b, MXFP4, OpenAI）
+  - Qwen 3.8 27B（Qwen/Qwen3.8-27B-FP8, Alibaba）
+  - Qwen 3.5 122B（Qwen/Qwen3.5-122B-A10B-FP8, Alibaba）
+- 运行于 Aleph Inference Gateway（Vulcan 集群，Digital Research Alliance of Canada）。
+- 3 国（CA/GB/US）× 10 次独立尝试 × 每次约 500 人；temperature 1.0；2026 年 7–9 月生成。
+- 每个被试独立对话；提示要求"模拟随机抽取的一名该国成年人，以该人而非 AI 或社会赞许者
+  作答，使用全量表"；不提供任何人口学细节（仅国家不同）；题目按原顺序分 6 块（每块 40 题）。
+- Qwen 3.8 27B 文件中 379 行因模型归属错误被移除（少数 attempt < 500 人）。
+- 反向题未反转存储；无缺失。
+
+### 4. π* 论文建议引用链
+1. Bulut, O. (2026). mirtverse: Accessible, AI-ready Item Response Theory in R with mirt.
+   PsyArXiv. https://doi.org/10.31234/osf.io/j9ya7_v1
+2. Bulut, O. (2026). mirtverse (Version 0.7.0) [R package]. Zenodo.
+   https://doi.org/10.5281/zenodo.24696833 （GPL-3.0-or-later）
+3. Open-Source Psychometrics Project (2014). HEXACO raw data.
+   http://openpsychometrics.org/_rawdata/
+4. Ashton, M. C., Lee, K., & Goldberg, L. R. (2007). The IPIP-HEXACO scales...
+   Personality and Individual Differences, 42(8), 1515-1526.
+
+### 5. 方法节/伦理句草稿（英文）
+Human responses were drawn from a publicly available secondary dataset: 17,874 volunteers
+from Canada, Great Britain, and the United States completed the 240-item IPIP-HEXACO
+online through the Open-Source Psychometrics Project, which released the anonymized data
+in 2014. No new human data were collected for this study; the secondary use of these
+publicly posted, de-identified responses is consistent with the original data-release
+terms. Synthetic respondent data (59,611 LLM-generated response vectors) were obtained
+from the mirtverse R package (Bulut, 2026) and involve no human subjects.
+
+## 二、pistar_analysis.R 本轮修复清单（审计用）
+
+1. **battery 矩阵化**：`data0 <- as.matrix(data0); data1 <- as.matrix(data1)`。
+   根因：data.frame 输入时 `data0[i, ]` 返回列表型行 → `ent_ratio` 内 `tabulate()` 报
+   "'bin' must be numeric or a factor" → 整个 battery 失败；且 `theta_mle`/`calc_lz`
+   对列表行 match 失败 → 静默全题跳过（theta=边界值）。这是冒烟全 NA 的直接原因。
+2. **Study 2 池子处理**：hum0/hum1 完全例筛选后转矩阵；llm0/llm1 转矩阵。
+   （hexaco_real 有 117 个越界 NA；完全例筛选使 IRT 路径无缺失。）
+3. **PerFit 喂 0 编码**：battery 与两处校准的 U3poly/Gnormed.poly 均改喂 0-based 数据、
+   Ncat 固定（模拟 5、真实 7）。
+   **重要发现**：旧 v2 真实数据轮的 u3poly/gnormedpg 列是退化假象——v2 喂 1-based 数据 →
+   PerFit 报错 → 全 NA → `!is.na(gn)=FALSE & NA = FALSE` → 旗标全 0 → F1=.000、
+   FPR=.000 假象。v4 的 0-based 修复使其成为真实检测器输出（u3poly 对连贯 AI
+   sens≈.54）。论文对比节需说明。
+4. **Gnormed.poly**：PerFit 没有导出 `Gnormedpg`（旧 v2 调用必然报错）。正确导出名
+   `Gnormed.poly(matrix, Ncat, ..., IRT.PModel, Ability.PModel)`；0-based、GRM+EAP 可用
+   （5%/50%/95% ≈ .039/.16/.32）。方法标签仍用 'gnormedpg' 以便与旧结果键匹配。
+5. **lz_cv 补全**：v4 battery 原本缺失 lz_cv 计算。新增 `calc_lzcv`：3 折 GRM 重拟合
+   （fold 内逐题观测类别重标记）+ 折内 MLE θ + 折模型 lz；cvSeed=125 与旧约定一致。
+   校准节同步加入 lzcv_ref 与 thr$lzcv。
+6. **overwrite 的 a/b 实参**：ai_persona 分支需要 a[j]、b[j, ]，S1 调用补传。
+7. **ncat 参数**：battery 增加固定类别数参数，替代 max+1（避免污染导致顶类丢失时
+   Ncat 估计错误）。
+8. **s2agg tryCatch 保护**（与 s1agg 同）；**cmp_one 接受文件路径**（内部 read.csv +
+   缺失文件保护）。
+9. **冒烟生成器修复**：make_pistar_smoke.R 改为子串 gsub + 命中报告 + 标记自检；
+   此前用错误路径调用导致冒烟副本停留在旧版（18:30），最近几次冒烟跑的是旧代码。
+
+## 三、单 battery 定点验证结果（debug_battery2，ai_coherent 10%）
+- battery 5.3s 完成，13 方法全出旗标，无 NA。
+- u3poly sens=.54 / spec=.93；lz_high sens=.58 / spec=.85（污染下 FPR 升至 15%——
+  固定阈值检测器在污染样本中失稳，与论文叙事一致）；lz_std/lz_cv/gnormedpg/md
+  对连贯 AI 盲（sens=0）✓ 与旧结果方向一致。
+- 预估耗时：S1 ≈ 720 × 5.5s ≈ 66 min；S2 取决于 240 题单 battery 耗时（冒烟将实测）。
+
+## 四、全量运行最终结果（2026-12-24，117.6 min，零错误）
+- 格子完整性：S1 = 9,360/9,360 行（720 格 × 13 方法，0 个 battery 失败）；
+  S2 = 2,730/2,730 行（210 格；除 'none' 构造性 NA 390 行外仅 12 行 NA，
+  全部为 psychsyn、11/12 集中在 llm_qwen35——careless::psychsyn 在该模型
+  响应分布下临界对相关未定义，论文披露 0.4%）。
+- S2 FPR 基线（'none' 30 格 × n=500）：lz_std .049、lz_cv .055、lz_high .059、
+  u3 .042、gn .040、md .050、irv .041、ent .039、vr .038、mapdev .041、
+  twin .035、ls .006、psychsyn .000——全部 ≤ .059，名义水平成立。
+- S2 13 方法 × 7 模式矩阵（mean F1，rate+rep 平均）：
+  - 连贯 LLM（4 真模型）：lz_std .000–.016、lz_cv .000–.018、md .000、psychsyn .000
+    （四者全盲）；u3 .523–.900、gn .554–.900、lz_high .629–.926、vr .749–.894、
+    mapdev .836–.917、twin .865–.930、irv .176–.910、ls .028–.390、
+    ent .004–.738（irv/ent 的模型依赖极端：irv gemma .910 vs qwen35 .176；
+    ent gptoss .738 vs qwen35 .004——检测= f(生成机制) 的直接证据）。
+  - random：仅 lz_std .470、lz_cv .531、md .346（似然/距离族）。
+  - straightline：ls .982、irv .911、ent .913、vr .903、mapdev .922、u3 .922、
+    gn .913、lz_high .450；lz_std/lz_cv .02x、twin .000。
+- S2 llm_gemma 污染率曲线（F1）：lz_high .831→.965→.982；u3 .784→.943→.972；
+  twin .873→.950→.967；mapdev .812→.926→.959；irv .845→.940→.946；
+  vr .823→.914→.937（π*(τ) 的逐方法功效输入）。
+- S1 对手谱系（mean F1）：ai_coherent u3 .635/gn .541/lz_high .521/mapdev .341/
+  twin .263；k15（弱 AI）全面下降（u3 .407）；persona_k1（最难）u3 .119/
+  lz_high .193；ai_blur（20% 噪声）使似然族苏醒（lz_cv .361、md .222 vs
+  纯连贯 .03/.00）——连贯规避一旦混入随机噪声即被破。
+- Compare（全量）：baselines n=4319 mean|dF1|=.013 agree 98.6%；overcons n=4317
+  mean|dF1|=.093 agree 86.8%；v2 n=2432 mean|dF1|=.113 agree 86.8%。
+  大偏差全部归因：(a) lz_cv 实现更换；(b) 旧轮 u3/gn/lz_high 的退化假象
+  （PerFit 1-based 报错 → 全 NA → 假 0）vs v4 真实检出。
+- 关键签名方向发现：lz_high（上尾）抓连贯 AI（.63–.93），lz_std（下尾）全盲
+  ——同一统计量、相反尾；不加权过度一致检测器 = lz 上尾的结论在真实 LLM
+  数据上成立。
+
+## 五、Ψ 退化曲线结果（2026-12-24，pistar_psi.R）
+
+- 设计：与检测管线同种子同格子；Ψ₁ = Cronbach α（0 编码，反向题已 rc）；
+  Ψ₂ = 固定参照校准下逐人 MLE θ 的样本均值偏移（规范使用失真）；
+  干净侧按 (rate, rep) 缓存。S1 = 720 格（9.4 min）；S2 = 210 格。
+- S1（20 题模拟）：连贯 AI 对 Ψ 几乎无害——d_alpha +.003/+.006/+.008
+  （复现旧实验 +.008 锚点 ✓）；d_mtheta |Δ| ≤ .01。mix/random 使 α 下移
+  （−.023/−.039@.3）；straightline α +.018、均值 −.072@.3。
+- S2（40 题真实数据，α₀ = .626）：真实 LLM 污染 → 单调、模型有序的 Ψ 损伤：
+  d_alpha @.1/.2/.3 = gemma .008/.018/.028、qwen38 .023/.042/.064、
+  qwen35 .038/.064/.091、gptoss .040/.070/.102；
+  d_mtheta = gptoss .060/.130/.204、gemma .025/.055/.090、qwen38 .021/.038/.075、
+  qwen35 .021/.043/.074（SD 单位）。straightline：α +.26/+.31/+.34；
+  random：α −.01/−.04/−.06。
+- **正交性发现**：检测功率与 Ψ 损伤不相关（gemma 检出最高 .930 但 α 损伤最小
+  .028；gptoss 损伤最大 .102 而检出 .914 中游）→ 不能从检测率推断容忍度。
+- **参数化对手低估真实伤害**：模拟连贯 AI α +.008 vs 真实模型最高 +.102
+  （差 13 倍）→ 红队审计必须含真实模型。
+- 'none' 格 delta 恒为 0（配对构造）✓；心理测量学解释：α 膨胀 = 被污染量表
+  "显得"更可靠；均值偏移 = 总体水平估计被推高（LLM 回答偏中高类别且一致）。
+
+## 六、240 题全集 Study 2（2026-12-25，430 min，零错误）
+
+- `pistar_s2_240.R`（运行时从 pistar_analysis.R 逐字提取 Study 2 代码，
+  仅换物品全集与文件名）；完全例池 14,983（240 题下比 40 题多剔 25 人）；
+  thr2 全有限；结果 study2_240_{results,summary}.csv（2,730 行 / 210 格）。
+- **决策：240 题转正为主文 Study 2**（用户"先算后定"→ 审计后拍板）：
+  - 完整性：2,730/2,730；额外 NA = 0（40 题版有 12 行 psychsyn NA）。
+  - FPR 底线：全方法 .021–.080（irv .065、psychsyn .072、ent .080 略高，披露）。
+  - 四盲复现：连贯 AI F1 = .000–.017；random 被 md .905 / psychsyn .900 抓住
+    （互补性增强，堵死"盲方法只是弱"替代解释）。
+  - 一致性族：twin .887–.916、mapdev .835–.890、vr .724–.882、lz_high .740–.964、
+    u3 .448–.906、gn .452–.897。
+  - 新轴（量表长度）：40 题版 irv 剧烈波动（.176–.910）→ 240 题消失（.656–.865）；
+    ls 反向（40 题 .028–.390 → 240 题 gemma .000 / gptoss .789）；
+    ent_low 非单调更强（gemma .769/.926/.438，高污染检测崩溃）。
+  - 跨尺度格级一致率 94.1%（n=2,697；核心方法 mean|dF1|：twin .018、mapdev .024、
+    u3 .032、vr .037、gn .038、lz_cv .033、lz_std .042、lz_high .052）。
+- 审计脚本：audit_240.R；日志 run2_240_log.txt。
+
+## 七、修订轮（2026-12-25，响应 12 条审稿意见）
+
+- **去混淆运行（pistar_s2_240_param.R，参数化对手 @240 题）**：参数化连贯 AI
+  （k=2/k=1.5/persona/k=1）在 240 题下 d_mtheta ≈ −.014~+.002、d_alpha ±.004——
+  **与 20 题时一样无害**；真实 LLM 同长度同率下 +.10~+.39 SD。
+  ⇒ Ψ 伤害是 realism（响应风格）效应，不是长度效应（reviewer 第 5 条解决，
+  支持"参数化对手低估真实伤害"的原主张）。机制：参数化对手 on-model 生成 →
+  人类校准精确恢复其位置；真实 LLM 风格被人类校准读高。
+- **v5 管线（pistar_v5_core.R + 三运行器）**：(a) twin 补丁（常数向量相关未定义
+  → 相同常数向量计为完全相似，否则 0）；(b) 每指数 AUC（按先验尾向定向）+
+  匹配预算 F1（干净旗标率 .05/.10/.20）；(c) 端到端 Ψ(W(G_π))：any-of-13 与
+  classic-5 两条删除规则，幸存者用固定参照校准重打分；(d) sum-score 位置检验。
+- **C2 回归诊断**：12 阈值 v4-vs-v5 逐位一致（twin +.008 属补丁）；单格旗标零差异；
+  回归差异全部来自 twin 补丁与 NA 语义修正（v4 将不可打分者记 0，v5 记 NA 剔除）。
+- **S1 AUC（20 题）**：连贯 AI 上 lz 下尾 AUC .15–.26（反向信号）、lz_high .74–.85、
+  u3 .78–.90、gn .89；persona_k1 全指数 AUC ≈ .50（零信号）；random 上 lz_std .999、
+  lz_cv .998、md .976、mapdev .034（反）；straightline 上 vr/ls/irv/ent ≈ 1.0、
+  MD .009（结构性失明的阈值无关确认）。
+- **e2e 首轮（校准混杂 bug 已修复）**：修复前 classic5 在 π=.30 删除率 ~21% 但
+  幸存者污染占比 .325（高于删除前 .30）——常规栈反而使留存数据更"AI 化"；
+  修复版数字待 v5 运行完成确认。
+
+## 八、v5 全量完成（2026-12-26）
+
+- v5-S1（78 min×2 次含重启）、param-240（2.3h）、v5-S2-240（18.8h）全部完成；
+  四份汇总文件重建（修复 key 语义 + na.pass）。
+- **端到端主结果（S2-240，§5.2.8 + Table 7）**：
+  - π=.10：any13 残余污染 .000–.002、筛后 d_θ̂ −.01~+.04（未筛 +.10~+.13）——筛选有效；
+    classic5 残余 .000–.054、筛后 −.06~+.01，删除量减半。
+  - 纯人类代价：classic5 删 21%、幸存者均值 −.042 SD；any13 删 33%、−.007 SD
+    （any13 的删除分布在特质两端，部分抵消——方向性选择的直接证据）。
+  - π=.30：any13 删 71–96%，幸存者估计失稳（straightline −.38、qwen35 −.30
+    ——过删除制造与原偏倚同量级的新偏倚）；qwen35 classic5 残余 39% 筛不掉。
+  - 证书含义：W=identity 的审计容忍度是低污染率下筛选工作流的乐观上界，
+    中污染率近似（计入人类损失后），高污染率不可靠。
+- **psychsyn@240 NA 普查**：30 个 straightline 格全部未定义（常数向量破坏题对相关），
+  其余格正常；40 题结构性退化维持（1 合格题对）。
+- **param-240 AUC**：u3 .97–.99、gn .98–1.00、lz_high .98–1.00、twin .90–.98 vs
+  lz_std .005–.024、md .09–.18——范式分裂阈值无关确认；k=1 全指数 ≈.50。
+- **param-240 lz 地板膨胀**：none 格 lz_std 旗标率 .366（名义 .05；20 题与真实数据
+  240 题均正常）——高区分度 DGP + 2 人/题的校准迁移失败；classic5 并集删除率 .45 即其后果。
+- 稿件同步：§5.2.7（AUC + lz 地板）、§5.2.8（端到端）、§5.2.9（psychsyn 可用性）、
+  §6.2（长度不变性）、§6.5（去混淆）、Table 6/7、§4.2.6（方向性选择）。
+
+## 十、收尾（2026-12-27）
+
+- **v5 数字全面入库**：Table 2（twin 列 .024/.247/.158/.001/.241/.080/.904 +
+  vr straightline .991）、Table 3（straightline vr .978；twin 行此前已更）与正文
+  twin 范围（§4.2.1 .241–.247）全部更新为 v5 终值；v5-vs-v4 差异仅 twin 补丁与
+  NA 语义（C2 已证 12 指数零差异）。
+- **补充材料生成**：`PISTAR_supplement.md`（程序化生成，7 表）：S1 40 题矩阵、
+  S2/S3 逐率 F1+旗标率、S4 重复级 SD、S5 AUC（S1/param/S2）、S6 param-240
+  检测+Ψ、S7 复现锚点。
+- **图件生成**：`figures/` 五个 PDF——Figure 1 速率曲线（gemma@240）、
+  Figure 2 足迹图（3×3）、Figure 3 尺度指纹（40/240 双面板）、Figure 4a/4b
+  Ψ 曲线（含 τ 虚线）。
+- **剩余（投稿前）**：复现包 DOI（需用户上传 Zenodo）、Mazzullo & Bulut 与
+  Horowitz & Manski 的最终核实、全文人工通读。
+
+## 十一、发布（2026-12-27）
+
+- **GitHub**：https://github.com/zhaodexuan/pistar （public，master 已推送）
+- **Zenodo**：仓库已启用；GitHub Release v0.1.0 已发布并铸 DOI——
+  **concept DOI: 10.5281/zenodo.25677191 / version DOI: 10.5281/zenodo.25677192**
+  （经 doi.org 解析验证 → Zenodo record "zhaodexuan/pistar: pistar 0.1.0"）。
+- **回填**：稿件透明声明（DOI + GitHub 链接）、DESCRIPTION URL/BugReports、
+  README Zenodo badge；已提交并推送。
+
+## 九、第二轮修订（2026-12-26，响应查新意见）
+
+- **数据主引用更正（重要）**：MDPI 覆盖率论文 = **Bulut, O., & Dilek, I. (2026),
+  Psychology International, 8(4):85, doi:10.3390/psycholint8040085**——用户最初的
+  "Bulut & Dilek 2026" 引用正确；此前基于软件预印本的"单作者更正"有误（两篇论文：
+  数据论文 vs mirtverse 软件预印本）。摘要逐字核实：overlap median **29%
+  (range 14–78%)**（对比真实随机样本 ~95%、非 LLM 基线 49–59%）、H/A/C 高于
+  真实均值 **0.9–2.0 SD**、screening 后仍成立、国家标签无效应、结构最好模型
+  overlap 最差。稿件引言的 "17–45%"（vignette 子集数字）已替换为论文主数字并引用。
+- **新增 11 条文献（全部经 Crossref/OpenAlex 核实作者）**：Bandyopadhyay (2026,
+  SSRN 7530080, "What Can Data Certify About a Causal Claim?..."——**同构先行文献**,
+  Crossref 精确匹配)；Masten & Poirier (2020, QE 11(1), 41–111)；Horowitz & Manski
+  (1995, JASA 90(429))；Christmann & Van Aelst (2005, JMVA 97(7))；Zhang & Yuan
+  (2016, EPM 76(3))；Zygmont & Smith (2014, TQMP 10(1))；Han et al. (2026, EACL
+  Findings 6070–6088)；Salecha et al. (2024, PNAS Nexus 3(12))；Ertuna et al. (2026,
+  Frontiers 17:1815225)；Kay & Vlasceanu (2026, ECLAIR 预印本)；Lukauskas &
+  Šarkauskaitė (2026, "Plausible but Not Valid" arXiv 2608.14606)；Wang et al. (2024,
+  "Not Yet" OSF rwy9b)。Mazzullo & Bulut (2026) 标注 [verify] 待查。
+- **novelty 收窄**（引言 ¶4 + §2.6）：承认 causal inference 的 breakdown frontier
+  （Masten & Poirier）与 certification ceilings（Bandyopadhyay）为概念先行；
+  收窄为 "no design-level, admixture-referenced, conclusion-referenced tolerance
+  quantity for survey-based psychological conclusions"；§2.6 增加三差异
+  （identification vs design、assumption-space vs π、post-hoc vs preregistered-audited）
+  + robust psychometrics 的 estimator-level 对比（换估计器 vs 测设计吸收力）。
+- **术语段（§2.1）**：Han et al. 的 benchmark contamination ≠ 本文的 respondent
+  admixture contamination。
+- **样本级 vs 个体级段（§6.3）**：ECLAIR 类检测器的 AUC .99 是样本级可分性；
+  混合样本中的个体级检测是不同问题（本稿 matched-budget F1 为直接证据）；
+  trained classifier 需标注数据、不保证泛化、自身是 adaptive adversary。
+- **robust α 对照段（§6.4）**：estimator-level robustness ≠ design-level tolerance；
+  robust functional 下的证书是 π* 框架的一个合法实例（可能给出更大容忍度——
+  作为讨论点，未新算）。
+- **§6.7 更新**：端到端 Ψ(W(G_π)) 已测量（§4.2.6/§5.2.8）；careless 文献
+  screened-vs-unscreened 先例承认（Ertuna et al. 2026）；lz 地板膨胀披露并入。
+- **结论（查新意见裁定）**：意见成立——"certificate 层"是空白，检测/审计/筛选
+  效应/breakdown analogue 四邻域已拥挤；稿件定位改为"在已有检测与审计之上
+  补 certificate 层 + 检测与 Ψ 退化联合审计"。查新意见自身两处小误已核：
+  Huang et al. 实为 2011 JBP（非 2012 JOM）；Christmann & Van Aelst 实为 2005。
+- **Ψ-240（pistar_psi_240.R，05:40–06:0x，210 格；显示 bug 已修不影响结果）**：
+  α₀ = .924（240 题基线）。d_alpha 最坏情形（4 模型 max）：.0156/.0244/.0305
+  （天花板压缩 vs 40 题的 .040/.070/.102）。d_mtheta 最坏情形：**.134/.272/.393 SD**
+  （40 题版 .060/.130/.204 → 主尺度伤害更大：240 题测量精度足以让 LLM 应答者
+  落在其真实高位）。random 均值偏移仅 +.01–.03、straightline ≈ 0（均值上无害），
+  但 straightline α +.069@.3——同一对手类对不同 Ψ 的伤害完全不同。
+  π\*(τ) 示例：τ(Δα)=.02 → π\* ≈ .15；τ(|Δ均值|)=.05 SD → π\* < .10；
+  τ=.10 SD → π\* < .10；.20 SD → π\* ≈ .15。audit_psi240.R 出表。

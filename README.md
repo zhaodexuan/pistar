@@ -1,5 +1,7 @@
 # pistar: Contamination-Tolerance Audit Engine for Survey Designs
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25677192.svg)](https://doi.org/10.5281/zenodo.25677192)
+
 An R implementation of the contamination-tolerance ($\pi^*$) audit described in
 Zhao, Xu, and Zhu (under review at *Psychological Methods*): **a breakdown-point
 analogue for survey-based psychological conclusions under AI-generated

@@ -28,6 +28,6 @@ Suggests:
     ggplot2,
     mirtverse
 Config/testthat/edition: 3
-URL: https://github.com/
-BugReports: https://github.com/
+URL: https://github.com/zhaodexuan/pistar
+BugReports: https://github.com/zhaodexuan/pistar/issues
 LazyData: false
