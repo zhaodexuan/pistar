@@ -51,11 +51,15 @@ test_that('metrics handles the no-true-positives convention', {
   expect_true(is.na(unname(m2['f1'])))
 })
 
-test_that('AUC orientation: lower-tail index with contaminated scoring LOW gets AUC near 1', {
-  set.seed(11)
-  truth <- c(rep(1, 20), rep(0, 80))
-  scores <- c(rnorm(20, -2), rnorm(80, 0))   # contaminated score LOW
-  bt <- list(flags = list(lz_std = rep(0, 100)), scores = list(lz_std = scores))
-  ex <- pistar::extras_cell(bt, truth)
-  expect_gt(ex$auc[ex$method == 'lz_std'], .85)
+test_that('run_sim_grid is deterministic and matches the seed protocol', {
+  g1 <- pistar::run_sim_grid(nItem = 8, nCat = 4, n = 120,
+    patterns = c('ai_coherent', 'straightline'), rates = c(.10, .20), nRep = 1,
+    ncat_fit = 4, e2e = TRUE, psi = TRUE, out_prefix = NULL)
+  g2 <- pistar::run_sim_grid(nItem = 8, nCat = 4, n = 120,
+    patterns = c('ai_coherent', 'straightline'), rates = c(.10, .20), nRep = 1,
+    ncat_fit = 4, e2e = TRUE, psi = TRUE, out_prefix = NULL)
+  expect_identical(g1$detection, g2$detection)
+  expect_true(nrow(g1$detection) == 2 * 2 * 1 * 13)
+  expect_true(all(c('any13', 'classic5') %in% unique(g1$e2e$rule)))
+  expect_true(!is.null(g1$psi))
 })

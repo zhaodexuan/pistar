@@ -1,6 +1,8 @@
 export(alpha_fun)
 export(battery)
 export(calibrate_reference)
+export(run_mixture_grid)
+export(run_sim_grid)
 export(calc_lz)
 export(calc_lzcv)
 export(cum2cat)

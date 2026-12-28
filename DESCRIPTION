@@ -1,7 +1,7 @@
 Package: pistar
 Type: Package
 Title: Contamination-Tolerance Audit Engine for Survey Designs
-Version: 0.1.0
+Version: 0.2.0
 Authors@R: c(
     person("Dexuan", "Zhao", role = c("aut"), email = "zhaodexuan@aliyun.com"),
     person("Zhizhong", "Xu", role = "aut"),
