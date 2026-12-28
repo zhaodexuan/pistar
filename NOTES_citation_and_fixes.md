@@ -230,6 +230,22 @@ from the mirtverse R package (Bulut, 2026) and involve no human subjects.
 - **回填**：稿件透明声明（DOI + GitHub 链接）、DESCRIPTION URL/BugReports、
   README Zenodo badge；已提交并推送。
 
+## 十二、v0.2.0 release（2026-12-28，响应"DOI 指向"问题）
+
+- **Zenodo DOI 机制确认**：版本 DOI（25677192）永久冻结指向 v0.1.0、不可更新；
+  概念 DOI（25677191）自动指向最新 release。
+- **v0.2.0 release 已发布**（GitHub Release + tag v0.2.0）：统一网格运行器
+  （run_sim_grid / run_mixture_grid——编排逻辑全部收进包内，修正"R 文件覆盖
+  R 包功能"的架构偏差）、twin 补丁、NA 语义、AUC/matched-F1、端到端分析。
+- **v0.2.0 版本 DOI = 10.5281/zenodo.25707450**；概念 DOI 25677191 现解析到
+  v0.2.0 ✓（浏览器解析验证）。
+- **稿件更新**：透明声明改引概念 DOI（25677191，"resolves to the latest
+  release — v0.2.0 at submission"）+ v0.1.0 快照 DOI 并列；README badge 换为
+  概念 badge。
+- **提交版单文件重写为薄驱动层**：`PISTAR_analysis_submission.R` v2——全部
+  计算经 `run_sim_grid` / `run_mixture_grid`，文件只做配置 + 调用 + 一致性
+  验证（6 项校验 max |d| < 1e-10，覆盖 Table 2/3/5A-B/7 与图件源数据）。
+
 ## 九、第二轮修订（2026-12-26，响应查新意见）
 
 - **数据主引用更正（重要）**：MDPI 覆盖率论文 = **Bulut, O., & Dilek, I. (2026),
@@ -266,7 +282,16 @@ from the mirtverse R package (Bulut, 2026) and involve no human subjects.
   screened-vs-unscreened 先例承认（Ertuna et al. 2026）；lz 地板膨胀披露并入。
 - **结论（查新意见裁定）**：意见成立——"certificate 层"是空白，检测/审计/筛选
   效应/breakdown analogue 四邻域已拥挤；稿件定位改为"在已有检测与审计之上
-  补 certificate 层 + 检测与 Ψ 退化联合审计"。查新意见自身两处小误已核：
+  补 certificate 层 + 检测与 Ψ 退化联合审计"。
+
+## 十二、投稿包（2026-12-27）
+
+- **PISTAR_submission/**（项目根下，88 文件，6.5 MB）：
+  manuscript（正文 + 补充材料）/ figures ×5 / data（derived 28 个结果与日志
+  文件 + source 3 个 Bulut & Dilek 数据 .rda）/ code（单文件提交版分析
+  PISTAR_analysis_submission.R + 全管线脚本 + pistar-Rpackage 源码）/ audit
+  (NOTES) / README（结构指南 + 复现说明 + 许可与伦理声明）。
+- 用途：投稿直接上传（审稿附件 + 数据仓库），或作为 Zenodo 版本 v0.1.1 的内容。查新意见自身两处小误已核：
   Huang et al. 实为 2011 JBP（非 2012 JOM）；Christmann & Van Aelst 实为 2005。
 - **Ψ-240（pistar_psi_240.R，05:40–06:0x，210 格；显示 bug 已修不影响结果）**：
   α₀ = .924（240 题基线）。d_alpha 最坏情形（4 模型 max）：.0156/.0244/.0305
