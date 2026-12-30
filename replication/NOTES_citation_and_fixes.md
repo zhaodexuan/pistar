@@ -191,8 +191,8 @@ from the mirtverse R package (Bulut, 2026) and involve no human subjects.
 - **端到端主结果（S2-240，§5.2.8 + Table 7）**：
   - π=.10：any13 残余污染 .000–.002、筛后 d_θ̂ −.01~+.04（未筛 +.10~+.13）——筛选有效；
     classic5 残余 .000–.054、筛后 −.06~+.01，删除量减半。
-  - 纯人类代价：classic5 删 21%、幸存者均值 −.042 SD；any13 删 33%、−.007 SD
-    （any13 的删除分布在特质两端，部分抵消——方向性选择的直接证据）。
+  - 纯人类代价（2026-12-30 按 Table 7 口径修正）：any13 删 33.6%、幸存者均值
+    +.02 SD；classic5 删 21.0%、幸存者均值 −.04 SD（见 §十四）。
   - π=.30：any13 删 71–96%，幸存者估计失稳（straightline −.38、qwen35 −.30
     ——过删除制造与原偏倚同量级的新偏倚）；qwen35 classic5 残余 39% 筛不掉。
   - 证书含义：W=identity 的审计容忍度是低污染率下筛选工作流的乐观上界，
@@ -220,6 +220,31 @@ from the mirtverse R package (Bulut, 2026) and involve no human subjects.
   Ψ 曲线（含 τ 虚线）。
 - **剩余（投稿前）**：复现包 DOI（需用户上传 Zenodo）、Mazzullo & Bulut 与
   Horowitz & Manski 的最终核实、全文人工通读。
+
+## 十一、发布（2026-12-27）
+
+- **GitHub**：https://github.com/zhaodexuan/pistar （public，master 已推送）
+- **Zenodo**：仓库已启用；GitHub Release v0.1.0 已发布并铸 DOI——
+  **concept DOI: 10.5281/zenodo.25677191 / version DOI: 10.5281/zenodo.25677192**
+  （经 doi.org 解析验证 → Zenodo record "zhaodexuan/pistar: pistar 0.1.0"）。
+- **回填**：稿件透明声明（DOI + GitHub 链接）、DESCRIPTION URL/BugReports、
+  README Zenodo badge；已提交并推送。
+
+## 十二、v0.2.0 release（2026-12-28，响应"DOI 指向"问题）
+
+- **Zenodo DOI 机制确认**：版本 DOI（25677192）永久冻结指向 v0.1.0、不可更新；
+  概念 DOI（25677191）自动指向最新 release。
+- **v0.2.0 release 已发布**（GitHub Release + tag v0.2.0）：统一网格运行器
+  （run_sim_grid / run_mixture_grid——编排逻辑全部收进包内，修正"R 文件覆盖
+  R 包功能"的架构偏差）、twin 补丁、NA 语义、AUC/matched-F1、端到端分析。
+- **v0.2.0 版本 DOI = 10.5281/zenodo.25707450**；概念 DOI 25677191 现解析到
+  v0.2.0 ✓（浏览器解析验证）。
+- **稿件更新**：透明声明改引概念 DOI（25677191，"resolves to the latest
+  release — v0.2.0 at submission"）+ v0.1.0 快照 DOI 并列；README badge 换为
+  概念 badge。
+- **提交版单文件重写为薄驱动层**：`PISTAR_analysis_submission.R` v2——全部
+  计算经 `run_sim_grid` / `run_mixture_grid`，文件只做配置 + 调用 + 一致性
+  验证（6 项校验 max |d| < 1e-10，覆盖 Table 2/3/5A-B/7 与图件源数据）。
 
 ## 九、第二轮修订（2026-12-26，响应查新意见）
 
@@ -257,7 +282,16 @@ from the mirtverse R package (Bulut, 2026) and involve no human subjects.
   screened-vs-unscreened 先例承认（Ertuna et al. 2026）；lz 地板膨胀披露并入。
 - **结论（查新意见裁定）**：意见成立——"certificate 层"是空白，检测/审计/筛选
   效应/breakdown analogue 四邻域已拥挤；稿件定位改为"在已有检测与审计之上
-  补 certificate 层 + 检测与 Ψ 退化联合审计"。查新意见自身两处小误已核：
+  补 certificate 层 + 检测与 Ψ 退化联合审计"。
+
+## 十二、投稿包（2026-12-27）
+
+- **PISTAR_submission/**（项目根下，88 文件，6.5 MB）：
+  manuscript（正文 + 补充材料）/ figures ×5 / data（derived 28 个结果与日志
+  文件 + source 3 个 Bulut & Dilek 数据 .rda）/ code（单文件提交版分析
+  PISTAR_analysis_submission.R + 全管线脚本 + pistar-Rpackage 源码）/ audit
+  (NOTES) / README（结构指南 + 复现说明 + 许可与伦理声明）。
+- 用途：投稿直接上传（审稿附件 + 数据仓库），或作为 Zenodo 版本 v0.1.1 的内容。查新意见自身两处小误已核：
   Huang et al. 实为 2011 JBP（非 2012 JOM）；Christmann & Van Aelst 实为 2005。
 - **Ψ-240（pistar_psi_240.R，05:40–06:0x，210 格；显示 bug 已修不影响结果）**：
   α₀ = .924（240 题基线）。d_alpha 最坏情形（4 模型 max）：.0156/.0244/.0305
@@ -267,3 +301,132 @@ from the mirtverse R package (Bulut, 2026) and involve no human subjects.
   但 straightline α +.069@.3——同一对手类对不同 Ψ 的伤害完全不同。
   π\*(τ) 示例：τ(Δα)=.02 → π\* ≈ .15；τ(|Δ均值|)=.05 SD → π\* < .10；
   τ=.10 SD → π\* < .10；.20 SD → π\* ≈ .15。audit_psi240.R 出表。
+
+## 十三、APA 排版另存 docx（2026-12-29）
+
+- 产物：`pistar/PISTAR_manuscript_APA.docx`（53 页，12,891 词，1,063 段，9 表，
+  428 个 Word 原生公式 OMML）；抽检用 PDF：`pistar/PISTAR_manuscript_APA_preview.pdf`
+  （仅预览，非投稿件）。
+- 管线（三段，脚本均留在 `pistar/`）：
+  1. `prep_apa_md.R`：`PISTAR_manuscript_v1.md` → `PISTAR_apa_src.md`。删除题页
+     草稿区与全部内部批注（Title note、Draft、Running head 行、生产说明、
+     References 头注、`[V — …]` 标记、Funding 占位、Production notes）；去节号
+     （APA 标题不编号）；13 处 “(Section x.y)” 数字引用逐条改写为描述式
+     （核对无残留）；节序重排：题页 → Abstract → 正文 → Box 1 → References →
+     Transparency → Tables 1–7 → Figure Captions（APA：参考文献在表前）；
+     **参考文献 40 条按字母序（忽略大小写）重排**：Argyle … Ashton,
+     Bandyopadhyay … Tendeiro, van der Flier, Wang, Ward, Westwood … Zygmont
+     （v1.md 原为插入序未动，见下注）；分页符 12 个（题页断 + Introduction/
+     References/Transparency/Table 1–7/Figure Captions）。
+  2. `pandoc 3.8.2`（`-f markdown -t docx`）：LaTeX 数学 → OMML；9 张 pipe 表 →
+     Word 表（Table 5 区含 5A/5B/5C）。
+  3. `postprocess_apa.ps1`（Word COM 16.0，纯 ASCII 数字常量，本地化 Word 安全）：
+     页边距 1″；Normal = Times New Roman 12 黑色 + 双倍行距（480）+ 段前段后 0；
+     Body Text/First Paragraph 首行缩进 0.5″（720 twips）；标题：题名居中加粗
+     （段前 72pt）、L1 居中加粗、L2 左齐加粗、L3 左齐加粗斜体；摘要段不缩进、
+     Keywords 行 0.5″ 缩进；参考文献 40 条悬挂缩进 0.5″；表注 `Note.` 不缩进；
+     表：仅顶线/表头下线/底线（APA 三线），去表头底纹加粗表头，≥6 列自适应页宽，
+     单元格单倍行距；页眉 running head “CONTAMINATION TOLERANCE” + PAGE 域
+     （右对齐 Tab 6.5″）；URL 超链接黑字无下划线。
+- 验证（全部通过）：分页符 12 ✓；悬挂缩进 = 40 条文献（+1 空段）✓；docDefaults
+  sz=24（12pt）✓；样式链 Normal→Body Text→First Paragraph 继承 ✓；页眉含
+  running head + PAGE 域 ✓；9 表三线边框 ✓；锚点一致：`.924`（ψ 基线 α =
+  0.92445，psi_s2_240_summary.csv gptoss π=.30 行）、`.39`（d_θ̂ 0.3932 gptoss /
+  0.3910 qwen35 同文件）、`.926/.769/.438`（study2_240_results.csv ent_low 行）、
+  29%、59,611、Dexuan Zhao、zhudan@ptu.edu.cn、DOI 25677191/25677192 ✓；
+  内部批注零残留 ✓。
+- 注：`PISTAR_manuscript_v1.md` 未改动（内容源）。docx 与 v1.md 的两处有意差异：
+  参考文献已字母排序；标题无节号 + 交叉引用已改描述式（若以 md 为主稿需同步）。
+- 排障：PDF 读取工具报 “Invalid input / this model does not support pdf input”
+  为模型侧不支持 PDF 输入，非文件损坏——PDF 1.7 头、%%EOF、53 页对象、
+  startxref 完整；docx zip 20 项（document.xml + 3 header）完整，Word 可正常
+  打开并统计（53 页）。
+- 已知历史小插曲（已修）：排序后曾漏还原文献间空行 → markdown 把 40 条并成
+  1 段（段数 1063→1024）；`sort(method='radix')` 需 `enc2utf8` 否则报编码错；
+  PowerShell `switch` 内 `continue` 不跳过外层 `foreach`（已用带标签
+  `continue ploop` 修正，误把 Author Note 标题左对齐的问题随之消失）。
+
+## 十四、最终定稿与投稿包（2026-12-30）
+
+- **最终 Word/PDF**：`pistar/PISTAR_manuscript_APA.docx` 为 50 页、12,887 词、9 个
+  Word 表（Table 5 含 A/B/C 三个 panel）、0 批注；匹配 PDF
+  `pistar/PISTAR_manuscript_APA_preview.pdf` 经 Word `ExportAsFixedFormat` 重新导出，
+  50 页、Letter 612×792 pt、921 KB。正文/Box 为双倍行距 12 pt Times New Roman；
+  表格 9 pt、表内单倍行距、SpaceBefore/After=0、三线表；表与 Note 均未跨页。
+- **最终分页**（`_pagemap.ps1` / `_qa_final.ps1`）：p1 题页；p2 Abstract + 5 个
+  Keywords；p3 Nontechnical Abstract；p4–37 正文（Box 1 完整落在 p37，Step 1–5
+  止于 y≈657）；p38–42 References（40 条，全部悬挂缩进 0.5″）；p43 Table 1；
+  p44 Table 2；p45 Table 3；p46 Table 4；p47 Table 5（A/B/C + Note）；
+  p48 Table 6；p49 Table 7；p50 Figure Captions（Fig 1–4 图题与 Note 全部单页）。
+- **本轮实质性修订（正文/表/图/注同步）**：
+  - Table 2 `psychsyn` 均值按 summary CSV 口径取 ai_mix .217、random .287；
+    Table 2 note 说明 partial 的 15 个 NA（ai_mix π=.3 1 个、random π=.2 1 个、
+    random π=.3 13 个）。
+  - Table 5B α 读数以 `psi_s2_240_summary.csv` 为准：GPT-OSS-120B π=.30 为
+    +.030、Qwen 3.8 27B π=.30 为 +.016；正文对应范围改为 +.011–+.030。
+  - Table 7 全表无 NA，删除 `none (pure human)` 行；note 增补纯人类代价：
+    any-of-13 删 33.6%、幸存者均值 +.02 SD；classic-5 删 21.0%、−.04 SD。
+    同时修正 §八 line 194 的旧读法。
+  - 图题/正文：Fig 1 列实际 8 个 consistency-tail 指标；Fig 2 家族均值
+    .69/.00/.85、.00/.77/.01、.91/.00/.92；Fig 3 改述 40 题 panel 的 `IRV`
+    .176–.910 与 longstring 依赖；Fig 4 caption 定为上 dθ/下 dα 双 panel、
+    τ=.20 SD 与 Δα=.02 虚线、worst-case crossing ≈.15；四个图题 Data 文件改为
+    代码实际使用：`study2_240_v5_partial.csv`、`study2_results.csv`、
+    `psi_s2_240_results.csv`。
+  - 正文/Box 精简约 200+ 词（关键数字未动）；Fig 4 图题压至 3 行后 p50 单页放下。
+    实现方式仍为双倍行距 12 pt，未改行距换页。
+  - 5.1.7 Transparency and Openness 压缩为 156 词并新增 APA 生成式 AI 披露：
+    OpenCode 用于起草/编辑稿件与代码，作者复核并对全部内容负责；该段替换原
+    163 词段落，总页数保持 50。*（投稿前请作者确认工具名/版本与措辞；如另用过
+    其他 AI 工具需补充。）*
+  - Author Note 仍声明无专项资助、无利益冲突、未会议/未预印本/未张贴；
+    *（投稿前请作者确认属实。）*
+  - 最终 PDF 导出注意：Word COM `ExportAsFixedFormat` 的 Range 必须为 0
+    （wdExportAllDocument）；初次误传 1 只导出 1 页，已修正并核实 50 页。
+- **图件重生成**：`make_figures.R` 重写 Figure 4 为单一上下双 panel 文件，删除旧
+  `figure4a/figure4b`；所有图不再含内嵌 “Figure N.” 标题；四图均导出
+  PDF + EPS + 300-dpi TIFF（LZW）到 `pistar/figures/`：Fig 1 2100×1350、
+  Fig 2 2100×1110、Fig 3 2520×1320、Fig 4 2100×2040（300×300 dpi）；EPS
+  BoundingBox 与单页 PDF 已核。
+- **投稿包**：`PISTAR_submission/` 重建（105 文件）；包含 cover_letter（docx/pdf/md）、
+  manuscript（最终 docx、匹配 PDF、v1.md、supplement.md）、figures（4 图 ×
+  PDF/EPS/TIFF = 12）、data/derived 29 + data/source 3、code（v2
+  `PISTAR_analysis_submission.R` + 13 个管线/R 脚本 + `pistar-Rpackage/` 源码）、
+  audit（NOTES + CHECK 验证日志）、README；根目录 `PISTAR_submission.zip`
+  （约 5.65 MB）。本轮补入 `study2_240_v5_e2e_partial.csv`（此前 28 文件清单漏项，
+  驱动 e2e 校验需要它）与 CHECK 日志
+  `audit/PISTAR_analysis_submission_CHECK_log.txt`。
+- **GitHub 同步**：为使命题 “all data ... publicly available at GitHub”
+  与仓库内容一致，在 `pistar-repo/replication/data/source/` 补入 3 个 `.rda`；
+  并将此前被 `.gitignore` 规则 `replication/results/*partial*.csv` 忽略的 5 个
+  canonical partial CSV（`study1_v5_partial.csv`、`study2param_240_partial.csv`、
+  `study2param_240_e2e_partial.csv`、`study2_240_v5_partial.csv`、
+  `study2_240_v5_e2e_partial.csv`）纳入版本控制（移除该 ignore 规则）。同时更新
+  `replication/figures/`（四单文件图 12 文件，删除旧 figure4a/4b）、
+  `replication/manuscript/`（最终 v1.md、APA docx/PDF）、`replication/scripts/`
+  （`make_figures.R` 与便携化 `PISTAR_analysis_submission.R`）、`README.md` 与
+  NOTES；未改动 R 包版本 0.2.0、v0.2.0/v0.1.0 tag 或 Zenodo 归档。
+- **Cover letter**：`pistar/PISTAR_cover_letter.{md,docx,pdf}` 经 pandoc + Word COM
+  排版，1 页、Letter、452 词、11 pt Times New Roman；含三项保证（未一稿多投；稿件
+  与分析未发表、未被接收；无新原始人类数据、无需 IRB、遵循 APA 伦理）、无利益冲突/
+  无专项资助、未会议/未预印本/未张贴、生成式 AI 披露说明，以及公开仓库与 Zenodo
+  概念 DOI 链接；由通讯作者 Dan Zhu 署名。
+- **文档刷新**：根 `README.md` 更新至 2026-12-30 交付状态；新建
+  `SUBMISSION_CHECKLIST.md`（已核验项、需作者确认项、Editorial Manager 上传顺序）；
+  `PISTAR_submission_README.md` 更新目录结构、数据来源（公开释放 17,874 名加英美
+  应答者、分析用美国池 n = 15,017；LLM 合成应答 59,611 条、美国池 5,000/5,000/
+  4,671/5,000）、复现说明与 CHECK 日志位置。
+- **可移植性**：`PISTAR_analysis_submission.R` v2 顶部改为自动解析脚本目录，支持
+  `PISTAR_RESULT_DIR`/`PISTAR_DATA_DIR` 环境变量，兼容投稿包 `code/ + data/` 与
+  仓库 `replication/scripts + replication/results/`；头部 Zenodo 注释更新为概念 DOI
+  25677191。CHECK 模式从投稿包启动验证（退出码 0），完整日志存于
+  `pistar/_subcheck_log.txt`（并收入投稿包 audit）：Study 1 detection 156 rows，
+  max |dF1| = 5.00e-16；Study 2 detection 78 rows，max |dF1| = 4.44e-16；
+  Study 2 Psi 6 cells，max |dA| = 8.67e-18、max |dM| = 4.16e-16；Study 2 e2e
+  12 rows，max |dDEL| = 0、max |dRES| = 0、max |dMTH| = 7.22e-16。六项全部 OK，
+  VERDICT: CONSISTENT（pistar 0.2.0 与归档结果一致，max |d| < 1e-10）。
+- **Table 6 聚合口径备注**：`study1_v5_e2e_summary.csv` 的 `aggregate` 默认
+  `na.omit` 会剔除 13 个聚合列中任一缺失的整条 rep；partial 中 44 个 cell 为 30
+  rep、3 个 29 rep、1 个 28 rep（ai_coherent .3 any13、ai_coherent_k15 .3 any13、
+  ai_persona .3 any13、random .3 any13）。Table 6 以 `study1_v5_e2e_partial.csv`
+  的 30 rep 为准并在 note 标 NA；未改动包/归档内 summary，仅留此档。

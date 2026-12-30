@@ -1,0 +1,30 @@
+﻿script dir: C:/Users/zhaod/OneDrive/Desktop/temp/20261223_pi_tau/PISTAR_submission/code 
+result dir: C:\Users\zhaod\OneDrive\Desktop\temp\20261223_pi_tau\PISTAR_submission\data\derived 
+data dir: C:\Users\zhaod\OneDrive\Desktop\temp\20261223_pi_tau\PISTAR_submission\data\source 
+pistar version: 0.2.0 
+
+== PART A: Study 1 grid ==
+run_sim_grid: 1 / 2 ai_coherent | 2026-12-30 19:14:43 
+run_sim_grid: 2 / 2 straightline | 2026-12-30 19:16:22 
+PART A consistency: 156 rows compared | max |dF1| = 5.00e-16
+
+== PART B: Study 2 grid (240 items) ==
+data loaded from C:\Users\zhaod\OneDrive\Desktop\temp\20261223_pi_tau\PISTAR_submission\data\source (mirtverse package not installed)
+run_mixture_grid: 1 / 2 llm_gemma | 2026-12-30 19:35:40 
+run_mixture_grid: 2 / 2 none | 2026-12-30 19:43:17 
+PART B consistency: 78 rows compared | max |dF1| = 4.44e-16
+PART B Psi consistency: 6 cells | max |dA| = 8.67e-18 | max |dM| = 4.16e-16
+PART B e2e consistency: 12 rows | max |dDEL| = 0.00e+00 | max |dRES| = 0.00e+00 | max |dMTH| = 7.22e-16
+
+================ CONSISTENCY VERDICT ================
+  Study 1 detection (Table 2)          max |d| = 5.00e-16  OK
+  Study 2 detection (Table 3)          max |d| = 4.44e-16  OK
+  Study 2 Psi (Table 5A/B)             max |d| = 8.67e-18  OK
+  Study 2 e2e deletion (Table 7)       max |d| = 0.00e+00  OK
+  Study 2 e2e residual (Table 7)       max |d| = 0.00e+00  OK
+  Study 2 e2e mean shift (Table 7)     max |d| = 7.22e-16  OK
+
+VERDICT: CONSISTENT - the installed pistar package (0.2.0) reproduces the archived paper results,
+the manuscript tables, and the figure source data (max |d| < 1e-10).
+
+

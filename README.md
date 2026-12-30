@@ -95,6 +95,22 @@ e2e_cell(bt, Xc, truth = rep(c(1, 0), c(50, 450)), items_ref = cb$items)
    the generator white list, and the re-audit triggers. The audited value is
    an upper bound on the tolerance of any larger adversary class.
 
+## Replication package
+
+The `replication/` folder contains the final 50-page manuscript
+(`manuscript/PISTAR_manuscript_APA.docx` and `.pdf`), the supplement, the
+author source markdown, the four publication figures in PDF, EPS, and 300-dpi
+TIFF, the fixed-seed pipeline scripts, canonical result files, the source
+`hexaco_*.rda` data under `data/source/` (Bulut & Dilek, 2026; GPL-3.0-or-later),
+and the audit trail. The single-file driver
+`replication/scripts/PISTAR_analysis_submission.R` resolves its paths relative
+to its own location (or via `PISTAR_RESULT_DIR` and `PISTAR_DATA_DIR`) and, in
+CHECK mode, recomputes a representative subset and verifies bit-level
+consistency with the archived results (max |d| < 1e-10 across the compared
+cells). Set `FULL <- TRUE` for the complete grid. A copy of the CHECK-mode
+verification log is in
+`replication/PISTAR_analysis_submission_CHECK_log.txt`.
+
 ## Data provenance
 
 The empirical demonstration uses the public data of Bulut and Dilek (2026,

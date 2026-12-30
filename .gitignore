@@ -3,4 +3,3 @@
 .Rproj.user
 *.Rproj
 replication/results/*.log
-replication/results/*partial*.csv

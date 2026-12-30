@@ -4,7 +4,7 @@
 #   "The Contamination Tolerance of Survey Designs" (Zhao, Xu & Zhu)
 #
 # ALL COMPUTATION IS PERFORMED BY THE PISTAR PACKAGE
-# (GitHub: zhaodexuan/pistar; Zenodo: 10.5281/zenodo.25677192).
+# (GitHub: zhaodexuan/pistar; Zenodo concept DOI: 10.5281/zenodo.25677191).
 # This file is a thin driver: it configures the audit, calls the package's
 # grid runners, and verifies the results against the archived canonical
 # outputs. It contains no analysis code of its own.
@@ -22,9 +22,31 @@
 # ============================================================
 
 FULL <- FALSE
-RESULT_DIR <- 'C:/Users/zhaod/OneDrive/Desktop/temp/20261223_pi_tau/pistar-repo/replication/results'
-DATA_DIR   <- 'C:/Users/zhaod/OneDrive/Desktop/temp/20261223_pi_tau/mirtverse/data'
-OUT_DIR    <- if (FULL) RESULT_DIR else tempdir()   # CHECK writes to temp; FULL overwrites the archive
+## Portable path resolution: works from the submission package (code/ + data/)
+## and from the GitHub repository (replication/scripts/ + replication/results/).
+## Override with environment variables PISTAR_RESULT_DIR and PISTAR_DATA_DIR.
+script_dir <- local({
+  ofile <- tryCatch(sys.frame(1)$ofile, error = function(e) NULL)
+  if (!is.null(ofile)) return(dirname(normalizePath(ofile)))
+  f <- grep('^--file=', commandArgs(trailingOnly = FALSE), value = TRUE)
+  if (length(f)) return(dirname(normalizePath(sub('^--file=', '', f[1]))))
+  getwd()
+})
+resolve_dir <- function(env, candidates) {
+  v <- Sys.getenv(env, '')
+  if (nzchar(v)) return(v)
+  hit <- candidates[file.exists(candidates)]
+  if (length(hit)) return(normalizePath(hit[1]))
+  candidates[1]
+}
+RESULT_DIR <- resolve_dir('PISTAR_RESULT_DIR',
+  c(file.path(script_dir, '..', 'data', 'derived'),
+    file.path(script_dir, '..', 'results')))
+DATA_DIR <- resolve_dir('PISTAR_DATA_DIR',
+  c(file.path(script_dir, '..', 'data', 'source'),
+    file.path(script_dir, '..', '..', '..', 'mirtverse', 'data')))
+OUT_DIR <- if (FULL) RESULT_DIR else tempdir()   # CHECK writes to temp; FULL overwrites the archive
+cat('script dir:', script_dir, '\nresult dir:', RESULT_DIR, '\ndata dir:', DATA_DIR, '\n')
 
 library(pistar)
 cat('pistar version:', as.character(packageVersion('pistar')), '\n')
