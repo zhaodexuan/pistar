@@ -452,6 +452,39 @@ from the mirtverse R package (Bulut, 2026) and involve no human subjects.
   `PISTAR_cover_letter.{md,docx,pdf}` 均已更新。
 - 投稿包重建：`PISTAR_submission/` 105 文件、`PISTAR_submission.zip` 约 5.65 MB
   （5.9 MB 级）；`code/pistar-Rpackage/` 的 DESCRIPTION/LICENSE/README 与驱动
-  文件同步更新；`manuscript/`、`cover_letter/`、`audit/` 与 `README.md` 均为新版。
+  文件同步更新；`manuscript/`、`cover_letter/`、`audit/` 与 `README.md` 均为新版
+  （加入 §十六 masked 文件后最终为 109 文件、约 6.37 MB）。
 - GitHub：master 新提交并 push，含 replication 稿件/图/驱动/NOTES/数据更新与
   包元数据作者顺序更新；未改 R 包版本 0.2.0、v0.2.0/v0.1.0 tag 或 Zenodo 归档。
+
+## 十六、Masked review 文件与投稿系统填写（2026-12-30 第三轮）
+
+- **Masked manuscript**：由 `make_masked_manuscript.R` 从 `PISTAR_apa_src.md`
+  去掉题页/Author Note（自 `## Abstract` 起至文末），并将 5.1.7 Transparency
+  and Openness 中的 GitHub/Zenodo 标识链接替换为 public-archive 表述（说明仓库
+  细节因 masked review 暂隐、最终版本提供）。经 pandoc + `_postprocess_masked.ps1`
+  排版，`_sanitize_docx_core.ps1` 清空 docx `dc:creator`/`cp:lastModifiedBy`，
+  `_export_pdf.ps1` 导出。结果：`pistar/masked_review/maskedManuscript.pdf`
+  49 页；p1 Abstract（含 Keywords）、p2 Nontechnical Abstract、p3–36 正文
+  （Box 1 在 p36）、p37–41 References、p42–48 Tables 1–7、p49 Figure Captions；
+  docx/PDF 元数据无作者名，正文/XML 无作者姓名、邮箱、单位、资助号、贡献声明、
+  Author Note 或仓库链接；9 表（9 pt 三线）、40 条悬挂缩进文献与 4 图题分页检查
+  全部通过（`_qa_masked_out.txt`）。
+- **Title Page**：`_make_title_page.ps1` 从完整定稿 p1 提取并单独导出
+  `pistar/masked_review/Title Page.docx` / `.pdf`（1 页、192 词），含标题、作者
+  Dan Zhu / Zhizhong Xu / Dexuan Zhao、单位 Basic Education College, Putian
+  University, Putian, China、完整 Author Note（Putian University Grant No.
+  2024128、无利益冲突、通用作者贡献、prior dissemination、通讯作者 Dexuan Zhao
+  及邮箱）。
+- **投稿系统填写材料**：新增 `SUBMISSION_SYSTEM_ENTRIES.md`，列可直接粘贴的标题、
+  作者顺序/单位/通讯作者、三位作者一致的六个 CRediT 角色（Conceptualization、
+  Methodology、Formal analysis、Data curation、Writing – original draft、
+  Writing – review & editing）、资助（Putian University, 2024128）、无利益冲突、
+  prior dissemination、masked review 上传方案与 Open science badges 状态；更新
+  `SUBMISSION_CHECKLIST.md`（prior dissemination 已确认属实；系统内表单与 masked
+  上传顺序；Open science badges 未申请并说明可选条件）。
+- **投稿包**：`PISTAR_submission/` 加入 `masked_review/` 4 文件后为 109 文件；
+  `PISTAR_submission.zip` 约 6.37 MB；`PISTAR_submission_README.md` 增加 masked
+  review 文件说明与上传建议，结构树更新。GitHub `pistar-repo` 同步新增
+  `replication/manuscript/masked_review/` 4 文件与本 NOTES（master 新提交并 push；
+  未动 R 包版本/tag/Zenodo 归档）。
