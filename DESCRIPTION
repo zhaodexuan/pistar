@@ -3,11 +3,11 @@ Type: Package
 Title: Contamination-Tolerance Audit Engine for Survey Designs
 Version: 0.2.0
 Authors@R: c(
-    person("Dexuan", "Zhao", role = c("aut"), email = "zhaodexuan@aliyun.com"),
+    person("Dan", "Zhu", role = "aut"),
     person("Zhizhong", "Xu", role = "aut"),
-    person("Dan", "Zhu", role = c("aut", "cre"), email = "zhudan@ptu.edu.cn"))
-Description: Implements the contamination-tolerance audit described in Zhao, Xu,
-    and Zhu (under review): a 13-index detection battery spanning model-referenced
+    person("Dexuan", "Zhao", role = c("aut", "cre"), email = "zhaodexuan@ptu.edu.cn"))
+Description: Implements the contamination-tolerance audit described in Zhu, Xu,
+    and Zhao (under review): a 13-index detection battery spanning model-referenced
     person-fit and distribution-referenced careless-response paradigms, scored on
     mixed human/AI response data under fixed reference calibrations; validity
     functional degradation (Cronbach alpha, mean latent-trait shift); threshold-free

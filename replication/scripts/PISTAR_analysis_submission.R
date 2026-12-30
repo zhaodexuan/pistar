@@ -1,7 +1,7 @@
 # ============================================================
 # PISTAR_analysis_submission.R  (v2 — thin driver)
 # Single-file submission analysis for
-#   "The Contamination Tolerance of Survey Designs" (Zhao, Xu & Zhu)
+#   "The Contamination Tolerance of Survey Designs" (Zhu, Xu & Zhao)
 #
 # ALL COMPUTATION IS PERFORMED BY THE PISTAR PACKAGE
 # (GitHub: zhaodexuan/pistar; Zenodo concept DOI: 10.5281/zenodo.25677191).

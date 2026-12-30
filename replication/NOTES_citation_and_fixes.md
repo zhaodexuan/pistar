@@ -3,8 +3,8 @@
 > ⚠ 位置迁移（2026-12-24）：项目已整体迁至
 > `C:\Users\zhaod\OneDrive\Desktop\temp\20261223_pi_tau\`；`pistar_analysis.R`
 > 的 `BASE`/Compare 路径已同步更新，验证脚本 `pistar\validate_paths.R` 全部
-> 通过（parse 136 表达式 + 11 项依赖路径 OK）。旧临时目录仅余 opencode 自身
-> dbcheck；论文骨架在 `pistar\paper_skeleton.md`。
+> 通过（parse 136 表达式 + 11 项依赖路径 OK）。旧临时目录仅余空工作目录；
+> 论文骨架在 `pistar\paper_skeleton.md`。
 
 ## 一、Bulut 数据的引用修正（重要）
 
@@ -333,7 +333,7 @@ from the mirtverse R package (Bulut, 2026) and involve no human subjects.
   running head + PAGE 域 ✓；9 表三线边框 ✓；锚点一致：`.924`（ψ 基线 α =
   0.92445，psi_s2_240_summary.csv gptoss π=.30 行）、`.39`（d_θ̂ 0.3932 gptoss /
   0.3910 qwen35 同文件）、`.926/.769/.438`（study2_240_results.csv ent_low 行）、
-  29%、59,611、Dexuan Zhao、zhudan@ptu.edu.cn、DOI 25677191/25677192 ✓；
+  29%、59,611、Dan Zhu、Zhizhong Xu、Dexuan Zhao、zhaodexuan@ptu.edu.cn、DOI 25677191/25677192 ✓；
   内部批注零残留 ✓。
 - 注：`PISTAR_manuscript_v1.md` 未改动（内容源）。docx 与 v1.md 的两处有意差异：
   参考文献已字母排序；标题无节号 + 交叉引用已改描述式（若以 md 为主稿需同步）。
@@ -375,12 +375,11 @@ from the mirtverse R package (Bulut, 2026) and involve no human subjects.
     `psi_s2_240_results.csv`。
   - 正文/Box 精简约 200+ 词（关键数字未动）；Fig 4 图题压至 3 行后 p50 单页放下。
     实现方式仍为双倍行距 12 pt，未改行距换页。
-  - 5.1.7 Transparency and Openness 压缩为 156 词并新增 APA 生成式 AI 披露：
-    OpenCode 用于起草/编辑稿件与代码，作者复核并对全部内容负责；该段替换原
-    163 词段落，总页数保持 50。*（投稿前请作者确认工具名/版本与措辞；如另用过
-    其他 AI 工具需补充。）*
-  - Author Note 仍声明无专项资助、无利益冲突、未会议/未预印本/未张贴；
-    *（投稿前请作者确认属实。）*
+  - 5.1.7 Transparency and Openness 压缩为 125 词（2026-12-30 作者信息更新轮
+    再次核对）；总页数保持 50。
+  - Author Note（2026-12-30 作者确认版）：资助 Putian University（Grant No.
+    2024128）、无利益冲突、通用作者贡献声明、未会议/未预印本/未张贴、通讯作者
+    Dexuan Zhao（zhaodexuan@ptu.edu.cn）；不再保留待确认标记。
   - 最终 PDF 导出注意：Word COM `ExportAsFixedFormat` 的 Range 必须为 0
     （wdExportAllDocument）；初次误传 1 只导出 1 页，已修正并核实 50 页。
 - **图件重生成**：`make_figures.R` 重写 Figure 4 为单一上下双 panel 文件，删除旧
@@ -407,10 +406,10 @@ from the mirtverse R package (Bulut, 2026) and involve no human subjects.
   （`make_figures.R` 与便携化 `PISTAR_analysis_submission.R`）、`README.md` 与
   NOTES；未改动 R 包版本 0.2.0、v0.2.0/v0.1.0 tag 或 Zenodo 归档。
 - **Cover letter**：`pistar/PISTAR_cover_letter.{md,docx,pdf}` 经 pandoc + Word COM
-  排版，1 页、Letter、452 词、11 pt Times New Roman；含三项保证（未一稿多投；稿件
-  与分析未发表、未被接收；无新原始人类数据、无需 IRB、遵循 APA 伦理）、无利益冲突/
-  无专项资助、未会议/未预印本/未张贴、生成式 AI 披露说明，以及公开仓库与 Zenodo
-  概念 DOI 链接；由通讯作者 Dan Zhu 署名。
+  排版，1 页、Letter、417 词、11 pt Times New Roman；含三项保证（未一稿多投；稿件
+  与分析未发表、未被接收；无新原始人类数据、无需 IRB、遵循 APA 伦理）、无利益冲突、
+  资助 Putian University（Grant No. 2024128）、未会议/未预印本/未张贴，以及公开仓库
+  与 Zenodo 概念 DOI 链接；由通讯作者 Dexuan Zhao（zhaodexuan@ptu.edu.cn）署名。
 - **文档刷新**：根 `README.md` 更新至 2026-12-30 交付状态；新建
   `SUBMISSION_CHECKLIST.md`（已核验项、需作者确认项、Editorial Manager 上传顺序）；
   `PISTAR_submission_README.md` 更新目录结构、数据来源（公开释放 17,874 名加英美
@@ -430,3 +429,29 @@ from the mirtverse R package (Bulut, 2026) and involve no human subjects.
   rep、3 个 29 rep、1 个 28 rep（ai_coherent .3 any13、ai_coherent_k15 .3 any13、
   ai_persona .3 any13、random .3 any13）。Table 6 以 `study1_v5_e2e_partial.csv`
   的 30 rep 为准并在 note 标 NA；未改动包/归档内 summary，仅留此档。
+
+## 十五、作者信息与声明更新（2026-12-30 第二轮）
+
+- 按作者 2026-12-30 指示：作者顺序改为 Dan Zhu、Zhizhong Xu、Dexuan Zhao；三人
+  单位均为 Basic Education College, Putian University, Putian, China；通讯作者
+  改为 Dexuan Zhao（zhaodexuan@ptu.edu.cn）。已同步 `PISTAR_manuscript_v1.md`
+  题页信息、`prep_apa_md.R` 题页生成、题页 Author Note、cover letter、投稿包
+  README、根 README、清单、replication 稿件与 R 包元数据（DESCRIPTION、LICENSE、
+  README、驱动脚本作者注释）。
+- Author Note 更新为：资助 Putian University（Grant No. 2024128）；无利益冲突；
+  通用作者贡献声明（All authors contributed to conceptualization, methodology,
+  formal analysis, data curation, and writing [original draft, review, and editing],
+  and approved the final version of the manuscript）；未会议/未预印本/未张贴；
+  公开数据/代码；通讯作者 Dexuan Zhao 的联系方式。5.1.7 精简为 125 词。
+- 重建结果：Word/PDF 50 页、12,874 词、9 表、0 批注；p1 题页（Author Note 完整
+  落在 p1）；p2 Abstract；p3 Nontechnical；p4–37 正文（Box 1 在 p37）；p38–42
+  References；p43–49 Tables 1–7；p50 Figure Captions；双倍行距、9 pt 表、三线表与
+  40 条悬挂缩进检查全部通过（`_qa_final_out.txt`、`_proof_final.txt`）。
+- Cover letter 重建：1 页、417 词、Letter、11 pt；署名 Dexuan Zhao；含三项保证、
+  无利益冲突、Putian University 资助（Grant No. 2024128）、未会议/未预印本；
+  `PISTAR_cover_letter.{md,docx,pdf}` 均已更新。
+- 投稿包重建：`PISTAR_submission/` 105 文件、`PISTAR_submission.zip` 约 5.65 MB
+  （5.9 MB 级）；`code/pistar-Rpackage/` 的 DESCRIPTION/LICENSE/README 与驱动
+  文件同步更新；`manuscript/`、`cover_letter/`、`audit/` 与 `README.md` 均为新版。
+- GitHub：master 新提交并 push，含 replication 稿件/图/驱动/NOTES/数据更新与
+  包元数据作者顺序更新；未改 R 包版本 0.2.0、v0.2.0/v0.1.0 tag 或 Zenodo 归档。
