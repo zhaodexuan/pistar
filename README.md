@@ -99,7 +99,8 @@ e2e_cell(bt, Xc, truth = rep(c(1, 0), c(50, 450)), items_ref = cb$items)
 
 The `replication/` folder contains the final 50-page manuscript
 (`manuscript/PISTAR_manuscript_APA.docx` and `.pdf`), the masked-review
-manuscript and separate title page (`manuscript/masked_review/`), the supplement,
+manuscript and separate title page (`manuscript/masked_review/`), the signed Open
+Materials badge disclosure form (`manuscript/badge/`), the supplement,
 the author source markdown, the four publication figures in PDF, EPS, and 300-dpi
 TIFF, the fixed-seed pipeline scripts, canonical result files, the source
 `hexaco_*.rda` data under `data/source/` (Bulut & Dilek, 2026; GPL-3.0-or-later),

@@ -488,3 +488,32 @@ from the mirtverse R package (Bulut, 2026) and involve no human subjects.
   review 文件说明与上传建议，结构树更新。GitHub `pistar-repo` 同步新增
   `replication/manuscript/masked_review/` 4 文件与本 NOTES（master 新提交并 push；
   未动 R 包版本/tag/Zenodo 归档）。
+
+## 十七、Open Materials badge 申请材料（2026-12-30 第四轮）
+
+- 按作者指示申请 **Open Materials badge**：新增
+  `pistar/badge/Open_Materials_Badge_Disclosure_Form.{md,docx,pdf}`。PDF 为 1 页
+  签署版（252 词，Times New Roman 11 pt），逐项确认 APA Open Materials 标准：
+  可数字共享的复现材料全部公开；开放仓库具有持久标识符且可长期保存；开放许可允许
+  复制/共享/使用。列出 GitHub 仓库与 Zenodo（概念 DOI 10.5281/zenodo.25677191；
+  v0.2.0 版本 DOI 10.5281/zenodo.25707450）；材料包括 `pistar` R 包源码（v0.2.0，
+  含 tests）、单文件复现驱动 `PISTAR_analysis_submission.R`、数据生成/分析/图/补充
+  材料脚本、README 与复现说明、规范化结果和日志、补充材料；代码与脚本 GPL-3，
+  应答数据 GPL-3.0-or-later（`mirtverse`，Bulut & Dilek, 2026），IPIP-HEXACO 题目
+  公有领域（Ashton et al., 2007）。签署：Dexuan Zhao（on behalf of all authors），
+  日期 2026-12-30。*（依据 `_met_submit_guidelines.txt` 所列 Open Materials
+  标准与字段生成；若 Editorial Manager 提供 APA 官方 33KB 表单，可将本表内容照填
+  或替换为官方表单。）*
+- **Cover letter**：加入 Open Materials 资格声明（GitHub + Zenodo concept/version
+  DOI；GPL-3；签署版 disclosure form 作为 supplemental material）。为保持 1 页，
+  压缩相关段落；重建后 1 页、440 词、Letter、11 pt，原有三项保证、无利益冲突、
+  资助、prior dissemination 均保留；`PISTAR_cover_letter.{md,docx,pdf}` 同步更新。
+- **清单与系统字段**：`SUBMISSION_SYSTEM_ENTRIES.md` 与 `SUBMISSION_CHECKLIST.md`
+  更新为：Open Materials 已申请（上传 disclosure form 作为 Supplemental Material），
+  Open Data / Preregistered / Preregistered + Analysis Plan 不申请（本研究未
+  preregister）；新增 badge form 上传顺序说明。
+- **投稿包**：`PISTAR_submission/` 新增 `badge/` 2 文件，最终 111 文件；
+  `PISTAR_submission.zip` 约 6.50 MB；`PISTAR_submission_README.md` 结构树与
+  Open Materials 小节更新。GitHub `pistar-repo` 同步新增
+  `replication/manuscript/badge/` 2 文件、更新 README 与 NOTES（master 新提交并
+  push；未动 R 包版本/tag/Zenodo 归档）。
